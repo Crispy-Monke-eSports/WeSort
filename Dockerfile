@@ -10,7 +10,7 @@ COPY web/e2e/ web/e2e/
 COPY stash-manager-server/src/main/resources/web/ stash-manager-server/src/main/resources/web/
 RUN cd web && bun install --frozen-lockfile && bun run clean && bun run build
 
-FROM eclipse-temurin:25.0.5_8-jdk-jammy@sha256:6ba98595487daeb441a7e93b78eac279d1d8677f541335d4ff92dd73bbd723e7 AS build
+FROM eclipse-temurin:25.0.5.1_2-jdk-jammy@sha256:43d6f1775a0660b561c1c42edfdf8538a89672a040961acb3730c3ccc53c53de AS build
 WORKDIR /workspace
 COPY gradlew ./
 COPY gradle/wrapper/ gradle/wrapper/
@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/root/.gradle set -eu; \
     ./gradlew --no-daemon --init-script /workspace/gradle/ci-maven-central-mirror.init.gradle -p stash-manager-server clean build "$@"
 
 # Java 25.0.5+8 runtime, aligned with the pinned build JDK.
-FROM eclipse-temurin:25.0.5_8-jre-jammy@sha256:1af6bb7af021b453cd778de7a822a93da81551272626c184537c60e9f0c9deb4 AS runtime
+FROM eclipse-temurin:25.0.5.1_2-jre-jammy@sha256:1c6798886da1ae157e6c751cedb80eacf15d883e651ffe9acdcc534c19f482de AS runtime
 ARG VERSION=0.1.0-dev.10
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="WeSort Manager" \

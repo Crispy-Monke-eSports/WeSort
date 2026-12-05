@@ -2,7 +2,7 @@ import java.util.Properties
 
 plugins {
     id("net.fabricmc.fabric-loom") version "1.19.4"
-    id("com.diffplug.spotless") version "8.11.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 // Only Minecraft 26.3 is supported. Old -Pmc targets must fail instead of silently building a different jar.

@@ -51,7 +51,10 @@ expected = {'minecraft': '26.3', 'fabricloader': '0.19.5', 'meteor-client': '26.
 for key, value in expected.items():
     if result.get(key) != value:
         raise RuntimeError(f'Unexpected {key}: {result.get(key)}')
-if result.get('wesort') != '0.1.0-dev.0+26.3' or not result.get('java', '').startswith('25.0.5+8'):
-    raise RuntimeError('Unexpected WeSort or Java runtime')
+if result.get('wesort') != '0.1.0-dev.0+26.3':
+    raise RuntimeError('Unexpected WeSort version')
+java_pin = (root / '.java-version').read_text(encoding='utf-8').strip()
+if result.get('java') not in (java_pin, f'{java_pin}-LTS'):
+    raise RuntimeError(f"Expected pinned Temurin {java_pin}, got {result.get('java')!r}")
 (evidence / 'client-runtime.json').write_text(json.dumps(result, indent=2) + '\n')
 print(json.dumps(result, indent=2))

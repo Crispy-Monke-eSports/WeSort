@@ -18,7 +18,8 @@ expected = {'minecraft': '26.3', 'fabricloader': '0.19.5', 'meteor-client': '26.
 for key, value in expected.items():
     if result.get(key) != value:
         raise RuntimeError(f'Unexpected {key}: {result.get(key)}')
-if not result['java'].startswith('25.0.5+8'):
-    raise RuntimeError('Use the pinned Temurin 25.0.5+8 runtime')
+java_pin = (root.parents[1] / '.java-version').read_text(encoding='utf-8').strip()
+if result.get('java') not in (java_pin, f'{java_pin}-LTS'):
+    raise RuntimeError(f"Expected pinned Temurin {java_pin}, got {result.get('java')!r}")
 (evidence / 'runtime.json').write_text(json.dumps(result, indent=2) + '\n')
 print(json.dumps(result, indent=2))

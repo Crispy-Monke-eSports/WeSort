@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/root/.gradle set -eu; \
     ./gradlew --no-daemon --init-script /workspace/gradle/ci-maven-central-mirror.init.gradle -p stash-manager-server clean build "$@"
 
 # Java 25.0.5.1+2 runtime, aligned with the pinned build JDK.
-FROM eclipse-temurin:25.0.5.1_2-jre-jammy@sha256:1c6798886da1ae157e6c751cedb80eacf15d883e651ffe9acdcc534c19f482de AS runtime
+FROM eclipse-temurin:25.0.5.1_2-jre-jammy@sha256:61902da0fe68cdaaf5f17c467b2caefad3fe5c82c8de7bc5a994b6d3cb32c9d0 AS runtime
 ARG VERSION=0.1.0-dev.10
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="WeSort Manager" \

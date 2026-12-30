@@ -1,7 +1,7 @@
 import java.util.Properties
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.19.7"
+    id("net.fabricmc.fabric-loom") version "1.20.2"
     id("com.diffplug.spotless") version "8.12.0"
 }
 

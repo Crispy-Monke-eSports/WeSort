@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.19.7"
+    id("net.fabricmc.fabric-loom") version "1.20.2"
 }
 
 version = "0.1.0"
